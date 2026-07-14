@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tri Log</title>
+<meta name="theme-color" content="#0F1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1216; --panel:#161A20; --panel-2:#1C2129; --line:#262C35;
+    --ink:#E9ECEF; --ink-2:#9AA4B1; --ink-3:#5F6975;
+    --easy:#4C9BD1; --moderate:#D9A441; --key:#E2603C; --deload:#5A6674; --ok:#5FB07E;
+    --r:10px;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  body{padding:0 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(15,18,22,0));
+    padding:14px 0 10px;backdrop-filter:blur(6px)}
+  .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .brand h1{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:.14em;
+    text-transform:uppercase;margin:0}
+  .brand .sub{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+
+  /* signature: intensity ribbon */
+  .ribbon{margin-top:12px;padding:10px 10px 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+  .ribbon-head{display:flex;justify-content:space-between;margin-bottom:8px}
+  .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:44px}
+  .bar{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+    height:100%;border:0;padding:0;background:none;cursor:pointer}
+  .bar i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--fill);opacity:.55;
+    transition:height .18s ease,opacity .18s ease}
+  .bar:hover i{opacity:.85}
+  .bar[aria-current="true"] i{opacity:1;box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--fill)}
+  .bar[aria-current="true"]::after{content:"";position:absolute;left:50%;bottom:-7px;width:3px;height:3px;
+    margin-left:-1.5px;border-radius:50%;background:var(--ink)}
+  .bar.done i{background:var(--ok)}
+  .ribbon-foot{display:flex;justify-content:space-between;margin-top:10px;
+    font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+
+  .weekbar{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+  .nav{width:38px;height:38px;flex:none;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink-2);border-radius:9px;font-size:17px;cursor:pointer;line-height:1}
+  .nav:hover{background:var(--panel-2);color:var(--ink)}
+  .nav:disabled{opacity:.3;cursor:default}
+  .wk{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+  .wknum{font-family:var(--disp);font-weight:700;font-size:52px;line-height:.85}
+  .phase{font-family:var(--mono);font-size:12px}
+  .rpe{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:6px;
+    color:var(--easy);border:1px solid rgba(76,155,209,.4);background:rgba(76,155,209,.09)}
+
+  .prog{display:flex;align-items:center;gap:10px;margin:12px 0 18px}
+  .track{flex:1;height:4px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+  .fill{height:100%;background:var(--ok);width:0;transition:width .25s ease}
+  .pct{font-family:var(--mono);font-size:12px;color:var(--ink-2);min-width:62px;text-align:right}
+
+  .session{border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden;background:var(--panel)}
+  .shead{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;list-style:none}
+  .shead::-webkit-details-marker{display:none}
+  .shead:hover{background:var(--panel-2)}
+  .dot{width:3px;height:26px;border-radius:2px;background:var(--tone);flex:none}
+  .stitle{flex:1;min-width:0}
+  .stitle .n{font-weight:600;font-size:15px}
+  .stitle .d{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:1px}
+  .scount{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .scount.all{color:var(--ok)}
+  .chev{color:var(--ink-3);font-size:11px;transition:transform .18s ease}
+  .session[open] .chev{transform:rotate(90deg)}
+  .items{border-top:1px solid var(--line)}
+
+  .item{display:flex;align-items:center;gap:11px;padding:10px 14px;border-bottom:1px solid rgba(38,44,53,.6)}
+  .item:last-child{border-bottom:0}
+  .box{width:21px;height:21px;flex:none;border:1.5px solid var(--line);border-radius:6px;
+    display:grid;place-items:center;cursor:pointer;transition:.14s}
+  .box svg{width:11px;height:11px;stroke:var(--bg);stroke-width:3;fill:none;opacity:0;
+    stroke-linecap:round;stroke-linejoin:round}
+  .item.done .box{background:var(--ok);border-color:var(--ok)}
+  .item.done .box svg{opacity:1}
+  .iname{flex:1;font-size:14px;min-width:0;cursor:pointer}
+  .item.done .iname{color:var(--ink-3);text-decoration:line-through}
+  .presc{font-family:var(--mono);font-size:12.5px;font-weight:500;background:var(--panel-2);
+    border:1px solid var(--line);padding:3px 8px;border-radius:6px;white-space:nowrap;flex:none;cursor:pointer}
+  .item.done .presc{color:var(--ink-3);background:transparent}
+  .presc.has-detail{border-color:rgba(226,96,60,.35)}
+  .presc.has-detail::after{content:" ⌄";color:var(--ink-3)}
+
+  /* actual weight logged */
+  .actual{width:56px;flex:none;font-family:var(--mono);font-size:12px;text-align:center;
+    background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--ok);
+    padding:3px 4px}
+  .actual::placeholder{color:var(--ink-3)}
+  .actual:focus{outline:none;border-color:var(--ok);background:var(--panel-2)}
+
+  /* expandable cardio session */
+  .detail{padding:2px 14px 14px 46px;background:var(--panel-2);border-bottom:1px solid var(--line);
+    font-size:13px;line-height:1.55}
+  .detail .what{color:var(--ink-2);margin:10px 0 12px}
+  .step{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(38,44,53,.8)}
+  .step .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-3);width:78px;flex:none;padding-top:2px}
+  .step .v{flex:1;white-space:pre-line}
+  .step.main .v{font-weight:500}
+  .step.effort .v{color:var(--moderate)}
+
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.7}
+  .foot .row{display:flex;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:11px;color:var(--ink-3);background:none;
+    border:1px solid var(--line);padding:6px 10px;border-radius:7px;cursor:pointer}
+  .btn:hover{color:var(--ink);border-color:var(--ink-3)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:2px}
+  .gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .gloss table{width:100%;border-collapse:collapse}
+  .gloss td{padding:5px 8px 5px 0;vertical-align:top;font-size:11px;line-height:1.5}
+  .gloss td:first-child{color:var(--moderate);font-weight:600;white-space:nowrap;width:64px}
+  .gloss td:nth-child(2){color:var(--ink-2);white-space:nowrap;width:150px}
+  .loading{padding:60px 0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+
+  @media (max-width:480px){
+    .wknum{font-size:44px}
+    .presc{font-size:11.5px;padding:3px 6px}
+    .iname{font-size:13px}
+    .detail{padding-left:16px}
+    .step .k{width:64px}
+    .gloss td:nth-child(2){white-space:normal;width:auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  :focus-visible{outline:2px solid var(--moderate);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Tri Log</h1>
+      <div class="sub" id="planTitle">—</div>
+    </div>
+    <div class="ribbon">
+      <div class="ribbon-head">
+        <div class="lbl">Intensity</div>
+        <div class="lbl" id="wkCount">—</div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="ribbon-foot"><span>Base</span><span>Build</span><span>Peak</span></div>
+    </div>
+  </header>
+  <main id="app"><div class="loading">Loading plan…</div></main>
+</div>
+
+<script>
+const $ = (s,r=document)=>r.querySelector(s);
+const TONE = {key:'var(--key)', moderate:'var(--moderate)', easy:'var(--easy)'};
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- storage. entry = {done:bool, actual:number|null} ---- */
+const store = (()=>{
+  const KEY='trilog.v2';
+  let mem={}, ok=true;
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){ ok=false; }
+  const read=()=>{ if(!ok) return mem;
+    try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } };
+  const write=o=>{ if(!ok){ mem=o; return; }
+    try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){ mem=o; } };
+  return {
+    get: read,
+    entry(k){ return read()[k] || {done:false, actual:null}; },
+    toggle(k){ const o=read(); const e=o[k]||{}; 
+      if(e.done){ e.done=false; } else { e.done=true; e.at=Date.now(); }
+      o[k]=e; write(o); },
+    setActual(k,v){ const o=read(); const e=o[k]||{done:false};
+      e.actual = (v===''||v==null) ? null : Number(v);
+      o[k]=e; write(o); },
+    clear(){ write({}); },
+    persistent: ok
+  };
+})();
+
+let PLAN=null, WEEK=1;
+const key=(w,s,i)=>`${w}|${s}|${i}`;
+
+fetch('plan.json').then(r=>r.json()).then(p=>{
+  PLAN=p;
+  $('#planTitle').textContent = p.title;
+  $('#wkCount').textContent = p.durationWeeks + ' weeks';
+  WEEK = Math.min(Math.max(Number(safeGet('trilog.week'))||firstUnfinished(),1), p.durationWeeks);
+  renderRibbon(); render();
+}).catch(()=>{ $('#app').innerHTML =
+  '<div class="loading">Could not load plan.json — it must sit next to index.html, served over http.</div>'; });
+
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function saveWeek(w){ try{ localStorage.setItem('trilog.week', String(w)); }catch(e){} }
+
+function weekItems(wk){ return wk.sessions.flatMap(s=>s.items.map(i=>key(wk.week,s.id,i.id))); }
+function pct(wk){ const ks=weekItems(wk); if(!ks.length) return 0;
+  return Math.round(100*ks.filter(k=>store.entry(k).done).length/ks.length); }
+function firstUnfinished(){ for(const wk of PLAN.weeks) if(pct(wk)<100) return wk.week; return 1; }
+
+function renderRibbon(){
+  $('#bars').innerHTML = PLAN.weeks.map(wk=>{
+    const h = Math.max(8, Math.round(100*wk.rpe/10));
+    const tone = wk.deload ? 'var(--deload)'
+               : wk.rpe>=6.5 ? 'var(--key)' : wk.rpe>=5.5 ? 'var(--moderate)' : 'var(--easy)';
+    return `<button class="bar${pct(wk)===100?' done':''}" style="--fill:${tone}" data-w="${wk.week}"
+      aria-current="${wk.week===WEEK}" title="Wk ${wk.week} · ${esc(wk.phase)}${wk.deload?' · deload':''}"
+      aria-label="Week ${wk.week}, ${esc(wk.phase)}${wk.deload?', deload':''}"><i style="height:${h}%"></i></button>`;
+  }).join('');
+  $('#bars').querySelectorAll('.bar').forEach(b=>
+    b.onclick=()=>{ WEEK=+b.dataset.w; saveWeek(WEEK); renderRibbon(); render(); });
+}
+
+function render(){
+  const wk = PLAN.weeks.find(w=>w.week===WEEK);
+  const p = pct(wk);
+  const ks = weekItems(wk);
+  const doneN = ks.filter(k=>store.entry(k).done).length;
+
+  $('#app').innerHTML = `
+    <div class="weekbar">
+      <button class="nav" id="prev" ${WEEK===1?'disabled':''} aria-label="Previous week">‹</button>
+      <div class="wk">
+        <div class="wknum">${String(wk.week).padStart(2,'0')}</div>
+        <div>
+          <div class="phase">${esc(wk.phase)}${wk.deload?'<span class="tag">deload</span>':''}</div>
+          <div class="rpe">week ${wk.week} of ${PLAN.durationWeeks}</div>
+        </div>
+      </div>
+      <button class="nav" id="next" ${WEEK===PLAN.durationWeeks?'disabled':''} aria-label="Next week">›</button>
+    </div>
+
+    <div class="prog">
+      <div class="track"><div class="fill" style="width:${p}%"></div></div>
+      <div class="pct">${doneN}/${ks.length} · ${p}%</div>
+    </div>
+
+    ${wk.sessions.map(s=>{
+      const sk = s.items.map(i=>key(wk.week,s.id,i.id));
+      const d = sk.filter(k=>store.entry(k).done).length;
+      const all = d===sk.length;
+      return `<details class="session" ${all?'':'open'}>
+        <summary class="shead">
+          <span class="dot" style="--tone:${TONE[s.intensity]||'var(--deload)'}"></span>
+          <span class="stitle"><span class="n">${esc(s.name)}</span>
+            <span class="d">${esc(s.day)} · ${esc(s.kind)}</span></span>
+          <span class="scount${all?' all':''}">${d}/${sk.length}</span>
+          <span class="chev">▸</span>
+        </summary>
+        <div class="items">${s.items.map(i=>itemHTML(wk.week,s,i)).join('')}</div>
+      </details>`;
+    }).join('')}
+
+    <div class="foot">
+      <div class="legend">
+        <span><i style="background:var(--key)"></i>key</span>
+        <span><i style="background:var(--moderate)"></i>moderate</span>
+        <span><i style="background:var(--easy)"></i>easy</span>
+        <span><i style="background:var(--deload)"></i>deload</span>
+      </div>
+      <div style="margin-top:10px">All lifts are 3×8. The number is your working weight — log what you
+        actually lifted in the box beside it. Tap a cardio code to open the full session.</div>
+      <details class="gloss"><summary class="btn" style="display:inline-block;margin-bottom:8px">Glossary</summary>
+        <table>${(PLAN.glossary||[]).map(g=>
+          `<tr><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc(g.desc)}</td></tr>`).join('')}</table>
+      </details>
+      <div class="row">
+        <span>${store.persistent?'Saved on this device':'⚠ Not saving — storage unavailable'}</span>
+        <span><button class="btn" id="export">Export log</button>
+              <button class="btn" id="reset">Reset</button></span>
+      </div>
+    </div>`;
+
+  $('#prev').onclick=()=>{ if(WEEK>1){WEEK--;saveWeek(WEEK);renderRibbon();render();} };
+  $('#next').onclick=()=>{ if(WEEK<PLAN.durationWeeks){WEEK++;saveWeek(WEEK);renderRibbon();render();} };
+
+  document.querySelectorAll('[data-toggle]').forEach(el=>{
+    el.onclick=()=>{ store.toggle(el.dataset.toggle); renderRibbon(); render(); };
+  });
+  document.querySelectorAll('.actual').forEach(el=>{
+    el.onclick=e=>e.stopPropagation();
+    el.onchange=()=>store.setActual(el.dataset.k, el.value);   // no re-render: don't steal focus
+  });
+  document.querySelectorAll('[data-detail]').forEach(el=>{
+    el.onclick=e=>{ e.stopPropagation();
+      const d=document.getElementById(el.dataset.detail);
+      d.style.display = d.style.display==='block' ? 'none' : 'block'; };
+  });
+
+  $('#export').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(store.get(),null,1)],{type:'application/json'}));
+    a.download='trilog-export.json'; a.click();
+  };
+  $('#reset').onclick=()=>{ if(confirm('Clear everything you\'ve logged? This cannot be undone.')){
+    store.clear(); renderRibbon(); render(); } };
+}
+
+function itemHTML(w,s,i){
+  const k = key(w,s.id,i.id);
+  const e = store.entry(k);
+  const did = `d-${k.replace(/[|·\s]/g,'_')}`;
+  const hasDetail = !!i.detail;
+
+  const right = i.type==='lift' && i.target!=null
+    ? `<input class="actual" type="number" inputmode="numeric" data-k="${k}"
+              value="${e.actual??''}" placeholder="${i.target}" aria-label="Weight actually lifted">`
+    : '';
+
+  return `<div class="item${e.done?' done':''}">
+      <span class="box" data-toggle="${k}" role="checkbox" aria-checked="${e.done}" tabindex="0">
+        <svg viewBox="0 0 12 12"><polyline points="2,6.5 4.8,9 10,3"/></svg></span>
+      <span class="iname" data-toggle="${k}">${esc(i.name)}</span>
+      ${right}
+      <span class="presc${hasDetail?' has-detail':''}" ${hasDetail?`data-detail="${did}"`:''}>${esc(i.presc)}</span>
+    </div>
+    ${hasDetail?`<div class="detail" id="${did}" style="display:none">
+      <div class="what">${esc(i.detail.what)}</div>
+      <div class="step"><span class="k">Warm-up</span><span class="v">${esc(i.detail.warmup)}</span></div>
+      <div class="step main"><span class="k">Main set</span><span class="v">${esc(i.detail.main)}</span></div>
+      <div class="step"><span class="k">Cool-down</span><span class="v">${esc(i.detail.cooldown)}</span></div>
+      <div class="step effort"><span class="k">Effort</span><span class="v">${esc(i.detail.effort)}</span></div>
+    </div>`:''}`;
+}
+
+if('serviceWorker' in navigator)
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

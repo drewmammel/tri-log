@@ -1,0 +1,3393 @@
+{
+ "title": "Olympic Triathlon Build",
+ "durationWeeks": 12,
+ "notes": "Lifts are 3×8 at the listed weight. Cardio codes expand to the full session. Every 4th week is a deload.",
+ "glossary": [
+  {
+   "code": "str",
+   "name": "strides",
+   "desc": "6 × 20 sec fast-but-relaxed running with full walk-back recovery. Form + leg speed, no real fatigue."
+  },
+  {
+   "code": "mod",
+   "name": "moderate",
+   "desc": "RPE 6–7. Working, but you could still speak a short sentence."
+  },
+  {
+   "code": "tmp",
+   "name": "tempo",
+   "desc": "RPE 7. Comfortably hard, sustainable. A notch easier than threshold."
+  },
+  {
+   "code": "thr",
+   "name": "threshold",
+   "desc": "RPE 7–8. The pace you could race for about an hour. 2–3 words of speech, max."
+  },
+  {
+   "code": "VO2",
+   "name": "VO2max",
+   "desc": "RPE 9. Hard 3-minute efforts that raise your aerobic ceiling. Can't talk."
+  },
+  {
+   "code": "SS",
+   "name": "sweet spot (bike)",
+   "desc": "RPE 7–8, ≈88–94% of FTP. Just below threshold. The most efficient bang-for-buck cycling effort."
+  },
+  {
+   "code": "o/u",
+   "name": "over-unders (bike)",
+   "desc": "Alternate 2 min just UNDER threshold with 1 min just OVER it. Teaches lactate clearance under load."
+  },
+  {
+   "code": "cad",
+   "name": "cadence (bike)",
+   "desc": "Pedal RPM. Cadence drills = spinning 100–110 rpm in an easy gear to smooth out your stroke."
+  },
+  {
+   "code": "CSS",
+   "name": "Critical Swim Speed",
+   "desc": "Your threshold swim pace per 100 m. Find it with the 400/200 test above."
+  },
+  {
+   "code": "ez / easy",
+   "name": "easy",
+   "desc": "RPE 4–5. Recovery. If you're wondering whether it's too easy, it isn't."
+  },
+  {
+   "code": "30/30s",
+   "name": "thirty-thirties",
+   "desc": "30 sec hard / 30 sec easy, repeated. Short, sharp top-end work."
+  },
+  {
+   "code": "FTP",
+   "name": "Functional Threshold Power",
+   "desc": "Cycling: the wattage you can hold for ~1 hour. The reference point all bike zones key off."
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "phase": "Base — adaptation",
+   "deload": false,
+   "rpe": 4.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 85 lb",
+       "type": "lift",
+       "target": 85
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 5 &15s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×20s str",
+       "type": "cardio",
+       "detail": {
+        "what": "Strides. Short, fast, relaxed bursts — not sprints. Wakes up leg speed without real fatigue.",
+        "warmup": "15 min easy jog",
+        "main": "6 × 20 seconds fast-but-smooth.\nWalk or jog 60–90 sec between each until fully recovered.",
+        "cooldown": "10 min easy jog",
+        "effort": "Fast but RELAXED — about 90% effort with loose shoulders. You should finish feeling springy, not wrecked."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "cad+4×4′",
+       "type": "cardio",
+       "detail": {
+        "what": "Cadence drills + tempo. Cadence = pedal RPM. This is technique work — makes you a smoother, more efficient rider.",
+        "warmup": "10 min easy spin",
+        "main": "CADENCE: 3 × 3 min at 100–110 rpm in an easy gear (spin fast, don't bounce). 2 min easy between.\nTHEN 4 × 4 min at tempo. 2 min easy between.",
+        "cooldown": "10 min easy spin",
+        "effort": "Cadence work: legs fast, effort easy. Tempo: RPE 6–7."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "8×100 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "Threshold swim repeats at CSS pace.",
+        "warmup": "300 m easy + 4 × 50 m drills (catch-up, single-arm)",
+        "main": "8 × 100 m at CSS pace.\nRest 15 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. Every 100 should be within ~2 sec of the same time. If you're fading, you started too fast."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "45 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "45 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "60 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "60 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "20 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "20 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "phase": "Base — adaptation",
+   "deload": false,
+   "rpe": 5.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 85 lb",
+       "type": "lift",
+       "target": 85
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 5 &15s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "5×2′ mod",
+       "type": "cardio",
+       "detail": {
+        "what": "Moderate intervals. First taste of structured work.",
+        "warmup": "12 min easy jog",
+        "main": "5 × 2 min at moderate-hard.\nJog 2 min easy between each.",
+        "cooldown": "8 min easy jog",
+        "effort": "RPE 6–7. Breathing up but you could still speak a short sentence."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×6′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot. Just below threshold — the most bang-for-buck effort in cycling.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 6 min at sweet spot.\nSpin easy 3 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 7–8 (≈88–94% FTP). Hard but steady — you could hold it a long time if you had to."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "8×100 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "Threshold swim repeats at CSS pace.",
+        "warmup": "300 m easy + 4 × 50 m drills (catch-up, single-arm)",
+        "main": "8 × 100 m at CSS pace.\nRest 15 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. Every 100 should be within ~2 sec of the same time. If you're fading, you started too fast."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "50 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "50 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "70 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "70 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "25 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "25 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "phase": "Base — adaptation",
+   "deload": false,
+   "rpe": 5.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 85 lb",
+       "type": "lift",
+       "target": 85
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 5 &15s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "4×5′ thr",
+       "type": "cardio",
+       "detail": {
+        "what": "Threshold. 'Comfortably hard' — the pace you could hold for about an hour in a race.",
+        "warmup": "15 min easy jog",
+        "main": "4 × 5 min at threshold pace.\nJog 90 sec easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7–8. Talking is reduced to 2–3 words. Should feel controlled, never desperate."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×8′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot, longer reps.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 8 min at sweet spot.\nSpin easy 4 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 7–8. Hold steady power — resist surging on the first rep."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×150 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "Longer reps at CSS.",
+        "warmup": "300 m easy + 4 × 50 m drills",
+        "main": "6 × 150 m at CSS pace.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. Hold form as it gets tiring — form breaks first, then pace."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "55 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "55 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "80 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "80 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "30 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "30 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "phase": "Base — adaptation",
+   "deload": true,
+   "rpe": 3.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 85 lb",
+       "type": "lift",
+       "target": 85
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 5 &15s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 30 lb",
+       "type": "lift",
+       "target": 30
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×3′ easy",
+       "type": "cardio",
+       "detail": {
+        "what": "Easy strides/pickups (deload week). Movement, not training stress.",
+        "warmup": "10 min easy jog",
+        "main": "3 × 3 min at moderate.\nJog 2 min easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 5–6. Genuinely easy. Deload weeks work only if you actually go easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "2×8′ easy",
+       "type": "cardio",
+       "detail": {
+        "what": "Easy aerobic ride with light structure (deload week).",
+        "warmup": "10 min easy spin",
+        "main": "2 × 8 min steady/moderate.\nSpin easy 5 min between.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 5–6. Legs turning over, nothing more."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×100 ez",
+       "type": "cardio",
+       "detail": {
+        "what": "Easy technique swim (deload week).",
+        "warmup": "200 m easy",
+        "main": "6 × 100 m EASY, focusing on stroke.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 4–5. This is recovery. Think about long, smooth strokes, not the clock."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "40 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "40 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "55 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "55 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "20 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "20 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "phase": "Build — strength-endurance",
+   "deload": false,
+   "rpe": 5.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 7 & 20s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 115 lb",
+       "type": "lift",
+       "target": 115
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "4×5′ thr",
+       "type": "cardio",
+       "detail": {
+        "what": "Threshold. 'Comfortably hard' — the pace you could hold for about an hour in a race.",
+        "warmup": "15 min easy jog",
+        "main": "4 × 5 min at threshold pace.\nJog 90 sec easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7–8. Talking is reduced to 2–3 words. Should feel controlled, never desperate."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×8′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot, longer reps.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 8 min at sweet spot.\nSpin easy 4 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 7–8. Hold steady power — resist surging on the first rep."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×200 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "Longest CSS reps — closest to race rhythm.",
+        "warmup": "400 m easy + 4 × 50 m drills",
+        "main": "6 × 200 m at CSS pace.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. This is your race-leg simulation. Settle into a rhythm you could hold for 1500 m."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "55 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "55 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "80 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "80 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "30 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "30 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "phase": "Build — strength-endurance",
+   "deload": false,
+   "rpe": 6.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 7 & 20s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 115 lb",
+       "type": "lift",
+       "target": 115
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "5×5′ thr",
+       "type": "cardio",
+       "detail": {
+        "what": "Same as above, one more rep. The block's bread and butter.",
+        "warmup": "15 min easy jog",
+        "main": "5 × 5 min at threshold pace.\nJog 90 sec easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7–8. Every rep should be the SAME pace — if #5 is slower, you started too fast."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×10′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot, longest reps. This is the key aerobic session of the block.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 10 min at sweet spot.\nSpin easy 5 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 7–8. The last rep should be as strong as the first."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "8×100 fast",
+       "type": "cardio",
+       "detail": {
+        "what": "Faster than CSS. Builds speed above threshold.",
+        "warmup": "300 m easy + 4 × 50 m drills",
+        "main": "8 × 100 m FAST (≈3–5 sec/100 quicker than CSS).\nRest 25 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 8–9. Harder than CSS, longer rest to make it possible."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "60 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "60 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "90 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "90 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "35 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "35 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "phase": "Build — strength-endurance",
+   "deload": false,
+   "rpe": 6.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 7 & 20s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 115 lb",
+       "type": "lift",
+       "target": 115
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "2×12′ tmp",
+       "type": "cardio",
+       "detail": {
+        "what": "Tempo. Longer, slightly easier than threshold — builds the ability to hold effort.",
+        "warmup": "15 min easy jog",
+        "main": "2 × 12 min at tempo pace.\nJog 3 min easy between them.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7. A notch easier than threshold. Sustainable — you're settling in, not fighting."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "o/u 3×9′",
+       "type": "cardio",
+       "detail": {
+        "what": "Over-unders. You alternate just BELOW and just ABOVE threshold — teaches you to clear lactate while still working.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 9 min blocks. Inside each block:\n2 min UNDER (sweet spot) → 1 min OVER (above threshold), repeated 3×.\nSpin easy 5 min between blocks.",
+        "cooldown": "10 min easy spin",
+        "effort": "Unders RPE 7–8, overs RPE 9. The 'under' will not feel like recovery — that's the whole point of the session."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×200 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "Longest CSS reps — closest to race rhythm.",
+        "warmup": "400 m easy + 4 × 50 m drills",
+        "main": "6 × 200 m at CSS pace.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. This is your race-leg simulation. Settle into a rhythm you could hold for 1500 m."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "65 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "65 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "100 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "100 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "40 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "40 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "phase": "Build — strength-endurance",
+   "deload": true,
+   "rpe": 4.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 45 lb",
+       "type": "lift",
+       "target": 45
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 105 lb",
+       "type": "lift",
+       "target": 105
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 35 lb",
+       "type": "lift",
+       "target": 35
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 7 & 20s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "2×5′ tmp",
+       "type": "cardio",
+       "detail": {
+        "what": "Short tempo (deload week). Keeps you sharp on low volume.",
+        "warmup": "12 min easy jog",
+        "main": "2 × 5 min at tempo pace.\nJog 3 min easy between them.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7. Deload — leave feeling like you could have done more. That's the point."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "2×8′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot, cut volume (deload week).",
+        "warmup": "12 min easy spin",
+        "main": "2 × 8 min at sweet spot.\nSpin easy 4 min between.",
+        "cooldown": "8 min easy spin",
+        "effort": "RPE 7–8, half the volume. Deload."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×100 ez",
+       "type": "cardio",
+       "detail": {
+        "what": "Easy technique swim (deload week).",
+        "warmup": "200 m easy",
+        "main": "6 × 100 m EASY, focusing on stroke.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 4–5. This is recovery. Think about long, smooth strokes, not the clock."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "45 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "45 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "65 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "65 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "25 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "25 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "phase": "Peak — max strength / VO2",
+   "deload": false,
+   "rpe": 6.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 95 lb",
+       "type": "lift",
+       "target": 95
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 9 & 25s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 65 lb",
+       "type": "lift",
+       "target": 65
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "5×5′ thr",
+       "type": "cardio",
+       "detail": {
+        "what": "Same as above, one more rep. The block's bread and butter.",
+        "warmup": "15 min easy jog",
+        "main": "5 × 5 min at threshold pace.\nJog 90 sec easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 7–8. Every rep should be the SAME pace — if #5 is slower, you started too fast."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×10′ SS",
+       "type": "cardio",
+       "detail": {
+        "what": "Sweet spot, longest reps. This is the key aerobic session of the block.",
+        "warmup": "15 min easy spin",
+        "main": "3 × 10 min at sweet spot.\nSpin easy 5 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 7–8. The last rep should be as strong as the first."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "10×100 CSS",
+       "type": "cardio",
+       "detail": {
+        "what": "High-volume CSS set.",
+        "warmup": "400 m easy + 4 × 50 m drills",
+        "main": "10 × 100 m at CSS pace.\nRest 15 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 7. Consistency over speed — the whole point is repeating the same pace."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "65 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "65 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "100 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "100 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "40 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "40 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "phase": "Peak — max strength / VO2",
+   "deload": false,
+   "rpe": 7.0,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 95 lb",
+       "type": "lift",
+       "target": 95
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 9 & 25s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 65 lb",
+       "type": "lift",
+       "target": 65
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×3′ VO2",
+       "type": "cardio",
+       "detail": {
+        "what": "VO2max. Hard 3-minute efforts that build your aerobic ceiling.",
+        "warmup": "15 min easy jog + 4 × 20s strides",
+        "main": "6 × 3 min HARD.\nJog 2–3 min easy between each (take the full rest).",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 9. Hard — you can't talk. Should be able to hold the same pace for all 6; if not, ease off rep 1."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "5×3′ VO2",
+       "type": "cardio",
+       "detail": {
+        "what": "VO2max on the bike. Short, hard, full recovery.",
+        "warmup": "15 min easy spin",
+        "main": "5 × 3 min HARD.\nSpin easy 3 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 9 (≈110% FTP). Can't talk. Take the full recovery — the rest is what lets you hit the next rep."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "8×150 fast",
+       "type": "cardio",
+       "detail": {
+        "what": "Fast reps, longer distance.",
+        "warmup": "400 m easy + 4 × 50 m drills",
+        "main": "8 × 150 m fast.\nRest 30 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 8–9."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "70 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "70 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "110 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "110 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "40 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "40 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "phase": "Peak — max strength / VO2",
+   "deload": false,
+   "rpe": 7.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 95 lb",
+       "type": "lift",
+       "target": 95
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 9 & 25s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 65 lb",
+       "type": "lift",
+       "target": 65
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 60 lb",
+       "type": "lift",
+       "target": 60
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 120 lb",
+       "type": "lift",
+       "target": 120
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 80 lb",
+       "type": "lift",
+       "target": 80
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "8×800m",
+       "type": "cardio",
+       "detail": {
+        "what": "Classic 800m repeats. Same intent as VO2 intervals, measured by distance.",
+        "warmup": "15 min easy jog + 4 × 20s strides",
+        "main": "8 × 800 m hard (≈3–3.5 min each).\nJog 90 sec between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 9. Target a pace you can repeat 8 times. On a track that's 2 laps; on the road use your watch."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "5×3′+30s",
+       "type": "cardio",
+       "detail": {
+        "what": "VO2 reps plus 30/30s — 30 sec hard, 30 sec easy, repeated. Adds top-end sharpness.",
+        "warmup": "15 min easy spin",
+        "main": "5 × 3 min HARD, 3 min easy between.\nTHEN 5 min easy.\nTHEN 8 × (30 sec HARD / 30 sec easy).",
+        "cooldown": "10 min easy spin",
+        "effort": "3-min reps RPE 9. The 30/30s are near-max but short — go hard, the rest comes fast."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "10×100 fast",
+       "type": "cardio",
+       "detail": {
+        "what": "Peak swim set — fast, high volume.",
+        "warmup": "400 m easy + 4 × 50 m drills",
+        "main": "10 × 100 m fast.\nRest 25 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 8–9. Hardest swim of the block."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "75 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "75 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "120 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "120 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "45 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "45 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "phase": "Peak — max strength / VO2",
+   "deload": true,
+   "rpe": 4.5,
+   "sessions": [
+    {
+     "id": "upper",
+     "name": "Upper",
+     "day": "Mon & Fri",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "db-bench-press",
+       "name": "DB Bench Press",
+       "presc": "3×8 · 55 lb",
+       "type": "lift",
+       "target": 55
+      },
+      {
+       "id": "db-shoulder-press",
+       "name": "DB Shoulder Press",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "bb-bicep-curl",
+       "name": "BB Bicep Curl",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lat-pulldown",
+       "name": "Lat Pulldown",
+       "presc": "3×8 · 110 lb",
+       "type": "lift",
+       "target": 110
+      },
+      {
+       "id": "lat-row",
+       "name": "Lat Row",
+       "presc": "3×8 · 95 lb",
+       "type": "lift",
+       "target": 95
+      },
+      {
+       "id": "tricep-pull",
+       "name": "Tricep pull",
+       "presc": "3×8 · 40 lb",
+       "type": "lift",
+       "target": 40
+      },
+      {
+       "id": "hang-abs",
+       "name": "Hang & Abs",
+       "presc": "3×8 · 9 & 25s",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "face-pull",
+       "name": "Face pull",
+       "presc": "3×8 · bodyweight / band",
+       "type": "lift",
+       "target": null
+      },
+      {
+       "id": "reverse-press",
+       "name": "Reverse Press",
+       "presc": "3×8 · 65 lb",
+       "type": "lift",
+       "target": 65
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "name": "Lower",
+     "day": "Thu",
+     "kind": "strength",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "deadlift",
+       "name": "Deadlift",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      },
+      {
+       "id": "hip-thrust",
+       "name": "Hip Thrust",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "lunge",
+       "name": "Lunge",
+       "presc": "3×8 · 50 lb",
+       "type": "lift",
+       "target": 50
+      },
+      {
+       "id": "calf-raise",
+       "name": "Calf Raise",
+       "presc": "3×8 · 90 lb",
+       "type": "lift",
+       "target": 90
+      },
+      {
+       "id": "hamstring-curls",
+       "name": "Hamstring Curls",
+       "presc": "3×8 · 115 lb",
+       "type": "lift",
+       "target": 115
+      },
+      {
+       "id": "quad-extensions",
+       "name": "Quad extensions",
+       "presc": "3×8 · 100 lb",
+       "type": "lift",
+       "target": 100
+      },
+      {
+       "id": "adductors",
+       "name": "Adductors",
+       "presc": "3×8 · 70 lb",
+       "type": "lift",
+       "target": 70
+      }
+     ]
+    },
+    {
+     "id": "run-interval",
+     "name": "Run (Interval)",
+     "day": "Tue",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "4×3′ VO2",
+       "type": "cardio",
+       "detail": {
+        "what": "VO2max, reduced volume (deload week).",
+        "warmup": "15 min easy jog + 4 × 20s strides",
+        "main": "4 × 3 min HARD.\nJog 3 min easy between each.",
+        "cooldown": "10 min easy jog",
+        "effort": "RPE 9, but fewer reps. Keeps the intensity, cuts the fatigue."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-interval",
+     "name": "Bike (Interval)",
+     "day": "Wed",
+     "kind": "interval",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "3×3′ VO2",
+       "type": "cardio",
+       "detail": {
+        "what": "VO2max, reduced (deload week).",
+        "warmup": "12 min easy spin",
+        "main": "3 × 3 min HARD.\nSpin easy 3 min between each.",
+        "cooldown": "10 min easy spin",
+        "effort": "RPE 9, fewer reps."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-interval",
+     "name": "Swim (Interval)",
+     "day": "Mon PM",
+     "kind": "interval",
+     "intensity": "moderate",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "6×100 ez",
+       "type": "cardio",
+       "detail": {
+        "what": "Easy technique swim (deload week).",
+        "warmup": "200 m easy",
+        "main": "6 × 100 m EASY, focusing on stroke.\nRest 20 sec between each.",
+        "cooldown": "200 m easy",
+        "effort": "RPE 4–5. This is recovery. Think about long, smooth strokes, not the clock."
+       }
+      }
+     ]
+    },
+    {
+     "id": "run-long",
+     "name": "Run (Long)",
+     "day": "Sun",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "50 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady run. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "50 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bike-long",
+     "name": "Bike (Long)",
+     "day": "Sat",
+     "kind": "endurance",
+     "intensity": "key",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "75 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady bike. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "75 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    },
+    {
+     "id": "swim-long",
+     "name": "Swim (Long)",
+     "day": "Wed PM",
+     "kind": "endurance",
+     "intensity": "easy",
+     "items": [
+      {
+       "id": "main",
+       "name": "Session",
+       "presc": "30 min",
+       "type": "cardio",
+       "detail": {
+        "what": "Long steady swim. The aerobic engine of the whole plan.",
+        "warmup": "First 10 min easy — ease into it, don't start at pace.",
+        "main": "30 min continuous at an easy, conversational effort.",
+        "cooldown": "Last 5 min easy.",
+        "effort": "RPE 4–6. You should be able to hold a conversation the whole way. If you can't, you're going too hard — this session only works if it stays easy."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
